@@ -56,7 +56,7 @@ export default function Home() {
             </div>
           </div>
           <div className="order-first lg:order-last">
-            <img src={`${CONTENT_BASE}assets/hero-site.png`} alt="The React Roadmap site art" className="mx-auto w-full max-w-xl rounded-2xl border border-border shadow-xl" />
+            <img src={`${CONTENT_BASE}assets/cover-art.png`} alt="The React Roadmap site art" className="mx-auto w-full max-w-xl rounded-2xl border border-border shadow-xl" />
           </div>
         </div>
       </section>
