@@ -1,0 +1,133 @@
+{
+  "series": {
+    "title": "The React Roadmap",
+    "subtitle": "From First Render to Production Storefront",
+    "edition": "Draft Edition",
+    "author": {
+      "name": "Sean Wong",
+      "role": "Enterprise Architect · AI-Native Full-Stack Developer",
+      "cert": "ACTA-Certified Technical Trainer · Singapore",
+      "short": "Sean Wong works at the intersection of agentic AI engineering and cybersecurity operations, designing secure, AI-augmented systems for high-stakes environments. Through training in Singapore and regulated industries, he helps engineers and technical leaders move from experimental AI pilots to resilient production systems."
+    }
+  },
+  "books": {
+    "main": {
+      "slug": "main",
+      "title": "The React Roadmap",
+      "subtitle": "From First Render to Production Storefront",
+      "pdf": "books/main-book.pdf",
+      "parts": [
+        {
+          "id": "part-1", "label": "Part I", "title": "Thinking in React",
+          "chapters": [
+            { "n": 1, "file": "ch-01.md", "title": "What React Is and Why It Exists", "blurb": "The mental model before the code: UIs as pure functions of state, and the four projects you will build on the way to a production storefront.", "verify": "You can explain, out loud, why React exists at all." },
+            { "n": 2, "file": "ch-02.md", "title": "Your Workbench: Environment & Tooling", "blurb": "Node 22, npm and the lockfile, why a bundler exists, and creating the Vite project. Read every generated file like a stage play.", "verify": "npm run dev serves your first real screen." },
+            { "n": 3, "file": "ch-03.md", "title": "JSX: HTML's Smarter Cousin", "blurb": "JSX is a function call in disguise. Braces, the attribute Rosetta Stone, fragments, conditionals with their traps — and rendering user content safely from day one.", "verify": "You can predict what any JSX line compiles to." }
+          ]
+        },
+        {
+          "id": "part-2", "label": "Part II", "title": "Components & State",
+          "chapters": [
+            { "n": 4, "file": "ch-04.md", "title": "Components & Props: Building with LEGO", "blurb": "Props are arguments, full stop. children slots, container-versus-presentational boundaries, prop drilling as a growing pain, and passing intent down with callback props.", "verify": "Break & Fix lab, Props edition — all three crashes diagnosed." },
+            { "n": 5, "file": "ch-05.md", "title": "Under the Hood: Render, Diff, Commit", "blurb": "The three phases of every update, the element tree that powers the diff, reconciliation rules, keys as name tags, and StrictMode as a lie detector.", "verify": "You print every render and watch the engine work." },
+            { "n": 6, "file": "ch-06.md", "title": "State & Events: Giving the App a Memory", "blurb": "useState in four sentences, why the reference is the verdict, React's event house rules, controlled inputs as one whole contract, and the stale-state bug caught on purpose.", "verify": "TaskTracker v1 is complete and every click is provable." },
+            { "n": 7, "file": "ch-07.md", "title": "Lists, Keys & Conditional Rendering", "blurb": "Why index keys are a crime scene: the diff matches by name, not by position. Filtering, sorting, empty states, and rendering lists that stay honest under mutation.", "verify": "You can reproduce the index-key bug from memory." },
+            { "n": 8, "file": "ch-08.md", "title": "useEffect: Living in Sync with the World", "blurb": "Effects connect your render to things outside React. Dependencies as a contract, cleanup as a promise, and the classic ways people turn useEffect into a bug generator.", "verify": "Every effect you write has a cleanup and a reason." }
+          ]
+        },
+        {
+          "id": "part-3", "label": "Part III", "title": "The Outside World",
+          "chapters": [
+            { "n": 9, "file": "ch-09.md", "title": "WordSeek: Talking to the Wild", "blurb": "Fetch, loading/error/success as data (not booleans), and aborting requests like you mean it — built on the fictional word-guessing game, WordSeek.", "verify": "A slow network can't make the UI tell a lie." },
+            { "n": 10, "file": "ch-10.md", "title": "Custom Hooks: Logic You Can Import", "blurb": "Extract the fetch machine, the local-storage habit, the debouncer. Hooks are not components without render — they are logic with a contract.", "verify": "Two components use your hook with zero duplicated state." },
+            { "n": 11, "file": "ch-11.md", "title": "useRef, Memoization & Performance", "blurb": "Refs for the things that don't trigger renders, measurement before optimization, when memo is money and when it's just noise on the flame chart.", "verify": "You measured before you memoized. Prove it." }
+          ]
+        },
+        {
+          "id": "part-4", "label": "Part IV", "title": "Structure & Navigation",
+          "chapters": [
+            { "n": 12, "file": "ch-12.md", "title": "Routing: the URL Is the Original Global State", "blurb": "React Router v7 on Country Explorer: routes, params, search strings, nested layouts, and the 404 that tells the truth. The URL takes the wheel.", "verify": "Every screen survives a hard refresh and a pasted link." },
+            { "n": 13, "file": "ch-13.md", "title": "Shared State: Context & useReducer", "blurb": "When prop drilling says enough: context as plumbing, useReducer as a state machine you can read, and keeping one cause to one effect.", "verify": "The cart's truth lives in exactly one place." },
+            { "n": 14, "file": "ch-14.md", "title": "Forms: Controlled, Uncontrolled, and the React 19 Way", "blurb": "Both styles compared honestly, plus React 19's form actions and useActionData — and validation with a conscience.", "verify": "Paste-a-bad-input fails with a helpful message." },
+            { "n": 15, "file": "ch-15.md", "title": "Styling: Tailwind CSS v4 and the Lay of the Land", "blurb": "Utility-first in v4 syntax: the CSS-first config, design tokens, responsive variants — then field surgery refactoring old pages.", "verify": "The refactor leaves zero orphaned CSS files." }
+          ]
+        },
+        {
+          "id": "part-5", "label": "Part V", "title": "TypeScript & Resilience",
+          "chapters": [
+            { "n": 16, "file": "ch-16.md", "title": "TypeScript: The Free Pair-Programmer", "blurb": "Types as testable claims: unions that take command, generics you actually need, typing props, hooks, and API payloads without fighting the compiler.", "verify": "tsc is quiet, and every any you left is on purpose." },
+            { "n": 17, "file": "ch-17.md", "title": "Debugging & Error Boundaries: Grace Under Pressure", "blurb": "A repeatable debugging method — not luck. Error boundaries as blast doors, fallbacks that offer a way out, and reading a stack trace bottom-up.", "verify": "Crash one component; the app degrades on purpose." }
+          ]
+        },
+        {
+          "id": "part-6", "label": "Part VI", "title": "DevDeals: The Capstone",
+          "chapters": [
+            { "n": 18, "file": "ch-18.md", "title": "DevDeals: Architecture & the Data Layer", "blurb": "Draw the diagram before typing the code: folder boundaries, the fake-storefront data layer, and a threat model for a shop that only pretends to sell things.", "verify": "Your diagram and your imports agree." },
+            { "n": 19, "file": "ch-19.md", "title": "DevDeals: Catalog, Search & Detail", "blurb": "List rendering decisions, search that debounces honestly, detail routes, and skeletons that show what is loading — not just that something is.", "verify": "Search results always answer today's question." },
+            { "n": 20, "file": "ch-20.md", "title": "DevDeals: A Cart the Reducer Can Defend", "blurb": "The cart as a reducer: actions declared on a worksheet, invariants the type system protects, quantities that can't go negative on purpose or accident.", "verify": "No path reaches an illegal cart state. Show the tests." },
+            { "n": 21, "file": "ch-21.md", "title": "DevDeals: Checkout — Money Leaves the Playground", "blurb": "Staged checkout with real async failure: server says no, cart says careful. Where optimistic UI helps and where it must never touch.", "verify": "A failed payment leaves the cart exactly as found." },
+            { "n": 22, "file": "ch-22.md", "title": "DevDeals: Testing — the Proof Chapter", "blurb": "Vitest and Testing Library: behavior over implementation, a fake server for the network, and coverage as a question, not a score.", "verify": "Delete a component; watch which tests have earned their keep." },
+            { "n": 23, "file": "ch-23.md", "title": "Performance & Code-Splitting for the Real Web", "blurb": "Routes as split boundaries, lazy with Suspense that means it, bundle surgery with the analyzer, and the metrics that correspond to a human waiting.", "verify": "The first paint got faster on a throttled network. Measured." },
+            { "n": 24, "file": "ch-24.md", "title": "Ship It: Build, Deploy & Secure-by-Default React", "blurb": "Production build, environment hygiene, deploying (GitHub Pages included), headers, CSP seeds, and the ship checklist you run before every release.", "verify": "A stranger can paste the URL and get the storefront." },
+            { "n": 25, "file": "ch-25.md", "title": "After This Book: Choosing Your Next Layer", "blurb": "Maps of the neighborhood: metaframeworks, server state, design systems, and how to choose by the problem you have rather than the logo you like.", "verify": "You can name what this book did not teach you, and why." }
+          ]
+        }
+      ]
+    },
+    "workbook": {
+      "slug": "workbook",
+      "title": "The React Roadmap Companion Workbook",
+      "subtitle": "Labs, Drills & Answer Keys",
+      "pdf": "books/companion-workbook.pdf",
+      "sections": [
+        { "id": "wb-front", "file": "wb-front.md", "title": "How to Use This Workbook", "kind": "front", "blurb": "The rhythm of every lab, the tools you need, and how the answer keys work." },
+        { "id": "wb-lab-01", "file": "wb-lab-01.md", "title": "Lab 1 · Assemble the Workbench", "kind": "lab", "blurb": "Node 22, the tasktracker project, and the verification rhythm: Target → Concept → Work → Verification." },
+        { "id": "wb-lab-02", "file": "wb-lab-02.md", "title": "Lab 2 · The JSX Drill Sergeant", "kind": "lab", "blurb": "Reps until braces feel native: interpolation, attributes, conditional rendering — with the classic traps staged on purpose." },
+        { "id": "wb-lab-03", "file": "wb-lab-03.md", "title": "Lab 3 · TaskTracker v1, For Real This Time", "kind": "lab", "blurb": "Build the task list with props, state, and events — complete files, nothing elided, every click verified." },
+        { "id": "wb-lab-04", "file": "wb-lab-04.md", "title": "Lab 4 · The Index-Key Crime Scene", "kind": "lab", "blurb": "Commit the key crime, watch the DOM lie, then learn the forensic method: reproduce, isolate the diff, fix with stable identities." },
+        { "id": "wb-lab-05", "file": "wb-lab-05.md", "title": "Lab 5 · Watch the Pipeline (Render, Diff, Commit)", "kind": "lab", "blurb": "Make the engine visible: print passes, count renders, trace a state change from trigger to commit." },
+        { "id": "wb-lab-06", "file": "wb-lab-06.md", "title": "Lab 6 · Run the Data Machine", "kind": "lab", "blurb": "Effects and fetch with aborts, loading/error/success as a union of data, and the fetch hook you will reuse everywhere." },
+        { "id": "wb-lab-07", "file": "wb-lab-07.md", "title": "Lab 7 · Hook Extraction Surgery", "kind": "lab", "blurb": "Cut logic out of a component without breaking behavior: the procedure, the contract, and the measurement that proves it paid." },
+        { "id": "wb-lab-08", "file": "wb-lab-08.md", "title": "Lab 8 · Country Explorer: the URL Takes the Wheel", "kind": "lab", "blurb": "Route params and search strings until the back button is a first-class citizen and every screen is pasteable." },
+        { "id": "wb-lab-09", "file": "wb-lab-09.md", "title": "Lab 9 · Design the Cart Before Building It", "kind": "lab", "blurb": "Paper first: the cart action-design worksheet — every action, the state it may not touch, the invariants the reducer must defend." },
+        { "id": "wb-lab-10", "file": "wb-lab-10.md", "title": "Lab 10 · Forms: Validate With a Conscience", "kind": "lab", "blurb": "Controlled vs uncontrolled on the same screen, React 19 form actions, and validation that helps instead of gatekeeps." },
+        { "id": "wb-lab-11", "file": "wb-lab-11.md", "title": "Lab 11 · TypeScript Migration: Unions Take Command", "kind": "lab", "blurb": "Migrate a live file incrementally and watch unions replace a pile of booleans with a state machine the types enforce." },
+        { "id": "wb-lab-12", "file": "wb-lab-12.md", "title": "Lab 12 · Capstone Checkout & Ship Gate", "kind": "lab", "blurb": "Run the DevDeals checks end to end, then pass the ship checklist: build, deploy, secure defaults, a stranger's-URL test." },
+        { "id": "wb-drills-a", "file": "wb-drills-a.md", "title": "Drill Sets 1–4 (with Worked Answers)", "kind": "drills", "blurb": "JSX & components · render model & state · lists, keys, effects · the data machine." },
+        { "id": "wb-drills-b", "file": "wb-drills-b.md", "title": "Drill Sets 5–8 (with Worked Answers)", "kind": "drills", "blurb": "Refs, memo, routing · shared state & forms · TypeScript & errors · capstone & ship." },
+        { "id": "wb-worksheets", "file": "wb-worksheets.md", "title": "Architecture Worksheets", "kind": "worksheet", "blurb": "Turn architecture into writing: the cart action design worksheet and the component-boundary canvas." },
+        { "id": "wb-debug-cases", "file": "wb-debug-cases.md", "title": "Debugging Crime Scenes", "kind": "debug", "blurb": "Five staged cases: the stale counter, the ghost in the cart, the search that answers yesterday's question, the possessed checkbox, the deployment that 404s itself." },
+        { "id": "wb-checklists", "file": "wb-checklists.md", "title": "Checklists & Review Gates", "kind": "checklist", "blurb": "The DevDeals ship checklist, the effect gate, the PR review pass, and the accessibility sweep." },
+        { "id": "wb-rubrics", "file": "wb-rubrics.md", "title": "Self-Assessment Rubrics", "kind": "rubric", "blurb": "Honest placement per track: what a 1, a 3, and a 5 sound like — and what to do next." }
+      ]
+    }
+  },
+  "tutorials": [
+    { "n": 0, "file": "part-00-introduction.md", "title": "Introduction: Product, Architecture & Roadmap" },
+    { "n": 1, "file": "part-01-workbench-setup.md", "title": "The Workbench: Node 22, Vite & a TypeScript Project That Verifies Itself" },
+    { "n": 2, "file": "part-02-first-component.md", "title": "The First Component: JSX, Props & the File That Renders" },
+    { "n": 3, "file": "part-03-state-and-events.md", "title": "State & Events: Making TaskTracker Interactive" },
+    { "n": 4, "file": "part-04-lists-keys-and-effects.md", "title": "Lists, Keys & Effects: Persistence and Honesty Under Mutation" },
+    { "n": 5, "file": "part-05-custom-hooks.md", "title": "Custom Hooks: Extracting useTasks and useLocalStorage" },
+    { "n": 6, "file": "part-06-data-and-validation.md", "title": "Talking to the Outside: Fetch, Abort & Runtime Validation" },
+    { "n": 7, "file": "part-07-testing.md", "title": "Testing with Vitest & Testing Library: Behavior Over Implementation" },
+    { "n": 8, "file": "part-08-performance.md", "title": "Performance: Measure First, Memoize Second" },
+    { "n": 9, "file": "part-09-styling-and-a11y.md", "title": "Styling with Tailwind v4 & the Accessibility Sweep" },
+    { "n": 10, "file": "part-10-deployment.md", "title": "Deployment: GitHub Pages, Base Paths & the Ship Gate" }
+  ],
+  "comics": [
+    { "file": "assets/c-prop-drilling.png", "title": "The Prop Drilling Relay", "caption": "A parcel passed hand to hand through runners who never open the bag — until someone installs a radio (context)." },
+    { "file": "assets/c-stale-closure.png", "title": "The Stale Closure Fisherman", "caption": "Reading yesterday's map while today's fish jump unnoticed — the bug behind stale state and stale deps." },
+    { "file": "assets/c-dependency-trap.png", "title": "The Dependency Array Trap", "caption": "Two jaws: lying by omission and lying by inflation. tiptoe carefully, or better, tell the truth." },
+    { "file": "assets/c-mega-component.png", "title": "The Mega-Component Monster", "caption": "Wearing every hat at once: fetching, forms, filtering, modals. Extract the hats." },
+    { "file": "assets/c-state-lifting.png", "title": "Lifting State Up", "caption": "Two siblings, one ball: the truth moves to the closest common ancestor." },
+    { "file": "assets/c-error-boundary.png", "title": "The Error Boundary Net", "caption": "Trapeze artists fly; the net catches. Blast doors between your components and a white screen." },
+    { "file": "assets/c-context-radio.png", "title": "Context Is a Radio, Not a Relay", "caption": "Broadcast to every listener; no middle component has to care." },
+    { "file": "assets/c-mutation-ghost.png", "title": "The Mutation Ghost", "caption": "Scribbling in the ledger while the clerk (the diff) reads a fresh page. The reference is the verdict." },
+    { "file": "assets/c-render-tailor.png", "title": "The Diff Tailor", "caption": "Two garments, seam by seam: alter only what differs, never rebuild the jacket." },
+    { "file": "assets/c-hook-contract.png", "title": "The Hook Contract", "caption": "Same order, every render, top level only — the handshake that makes hooks work." }
+  ],
+  "videos": [
+    { "file": "videos/render-diff-commit-pipeline.mp4", "title": "The Render · Diff · Commit Pipeline, Animated", "description": "A 12-second animation of a state change walking the three phases — trigger, render, diff, commit — and flipping exactly one checkbox." }
+  ]
+}

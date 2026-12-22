@@ -1,0 +1,95 @@
+# The React Roadmap — GitHub Pages deployment.
+#
+# Works in BOTH layouts without edits:
+#   1. Monorepo (this repo): the app lives in website/ — detected automatically.
+#   2. Standalone: if you copy only the website folder's CONTENTS into a new repo
+#      root (package.json at the root), the same workflow detects that and builds
+#      from "." instead. No path changes required.
+#
+# The base path is injected via VITE_BASE (read by website/vite.config.ts) so the
+# built site works at https://<user>.github.io/<repo-name>/ — no blank pages.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Dual-friendly path detection: website/ in the monorepo, or the repo root
+      # when the website folder's contents were copied standalone.
+      - name: Locate the website directory
+        id: dir
+        run: |
+          if [ -f website/package.json ]; then
+            echo "dir=website" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # npm caching keyed on the lockfile (whichever location it lives in).
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            npm-${{ runner.os }}-
+
+      # Deterministic install straight from package-lock.json — never `npm install`.
+      - name: Install dependencies (npm ci)
+        run: npm ci
+        working-directory: ${{ steps.dir.outputs.dir }}
+
+      - name: Build (project-pages base path injected)
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+        working-directory: ${{ steps.dir.outputs.dir }}
+
+      # Stage to one predictable artifact path so both layouts upload identically.
+      # The build script already copies index.html -> 404.html (SPA fallback);
+      # this step guarantees it even if the copy step was skipped.
+      - name: Stage site + guarantee the SPA fallback
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -r ${{ steps.dir.outputs.dir }}/dist/* "$RUNNER_TEMP/site/"
+          test -f "$RUNNER_TEMP/site/404.html" || cp "$RUNNER_TEMP/site/index.html" "$RUNNER_TEMP/site/404.html"
+          echo "Staged files: $(find "$RUNNER_TEMP/site" -maxdepth 1 -type f | wc -l)"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
